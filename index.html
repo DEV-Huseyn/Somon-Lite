@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Somon-like — чистая версия (HTML/CSS)</title>
+  <style>
+    /* --- Минимальный reset --- */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;line-height:1.35;color:#0b1220;background:#f6f7fb}
+
+    /* --- Контейнер --- */
+    .container{max-width:1200px;margin:0 auto;padding:18px}
+
+    /* --- Header --- */
+    header{background:#fff;border-bottom:1px solid #e6e9ef}
+    .header-inner{display:flex;align-items:center;gap:18px;padding:14px 0}
+    .logo{font-weight:700;color:#0b3a66;font-size:20px;text-decoration:none}
+    nav{margin-left:8px}
+    nav a{margin-right:14px;color:#344055;text-decoration:none;font-size:14px}
+
+    /* --- Search area --- */
+    .search-row{display:flex;gap:12px;align-items:center;margin:18px 0}
+    .search-input{flex:1;padding:12px 14px;border:1px solid #d7dbe6;border-radius:8px;background:#fff}
+    .search-btn{padding:11px 16px;border-radius:8px;border:0;background:#0b66d0;color:#fff;font-weight:600;cursor:pointer}
+
+    /* --- Layout: main + sidebar --- */
+ 
+    .layout{display:grid; grid-template-columns:1fr 320px;gap:20px}
+    .card{cursor: pointer; transition: all .3s ease-out;}
+    .card:hover{ box-shadow: 0 4px 8px 0px rgba(252, 238, 156, 0.822); }
+ 
+    /* --- Categories (sidebar) --- */
+    aside{background:#fff;border:1px solid #e6e9ef;padding:14px;border-radius:10px}
+    .categories-list{list-style:none; margin:0;padding:0;display:grid;gap:8px}
+    .categories-list a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:#263144;font-size:14px}
+    .categories-list a:hover{background:#f1f6ff}
+
+    /* --- Listings grid --- */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:#fff;border:1px solid #e6e9ef;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+    .card .media{height:160px;background-size:cover;background-position:center}
+    .card .body{padding:12px;display:flex;flex-direction:column;gap:8px}
+    .title{font-size:15px;font-weight:600;color:#0b1220}
+    .meta{font-size:13px;color:#6b7280;display:flex;justify-content:space-between}
+    .price{color:#0b66d0;font-weight:700}
+
+    /* --- Footer --- */
+    footer{margin-top:28px;padding:20px 0;text-align:center;color:#6b7280;font-size:14px}
+
+    /* --- Responsive --- */
+    @media (max-width:1000px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .layout{grid-template-columns:1fr 260px}
+    }
+    @media (max-width:700px){
+      .header-inner{flex-direction:column;align-items:flex-start}
+      .layout{grid-template-columns:1fr}
+      aside{order:2}
+      .grid{grid-template-columns:1fr}
+      .search-row{flex-direction:column;align-items:stretch}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#">Somon‑Lite</a>
+      <nav>
+        <a href="#">Каталог</a>
+        <a href="#">Добавить</a>
+        <a href="#">Помощь</a>
+      </nav>
+      <!-- простое место под пользовательские кнопки -->
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Поисковая строка -->
+    <div class="search-row">
+      <input class="search-input" type="text" placeholder="Что ищем? Например: iPhone, квартира..." />
+      <!-- <button class="search-btn">Найти</button> -->
+    </div>
+
+    <div class="layout">
+      <!-- Основная колонка: объявления -->
+      <section>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2 style="margin:0;font-size:18px;color:#0b1220">Объявления</h2>
+          <div style="font-size:13px;color:#6b7280">Показать: последние</div>
+        </div>
+
+        <div class="grid">
+          <!-- Карточки -->
+          <!-- <article class="card">
+            <div class="media"></div>
+            <div class="body">
+              <div class="title">Смартфон Apple iPhone 12, 64GB</div>
+              <div class="meta"><span class="price">1 200 сомони</span><span>Душанбе</span></div>
+            </div>
+          </article> -->
+        </div>
+      </section>
+
+      <!-- Боковая колонка: категории и фильтры -->
+      <aside>
+        <h3 style="margin-top:0;margin-bottom:10px;font-size:16px;color:#0b1220">Категории</h3>
+        <ul class="categories-list">
+          <li><a href="#">Электроника</a></li>
+          <li><a href="#">Транспорт</a></li>
+          <li><a href="#">Недвижимость</a></li>
+          <li><a href="#">Работа</a></li>
+          <li><a href="#">Услуги</a></li>
+          <li><a href="#">Дом и сад</a></li>
+          <li><a href="#">Все</a></li>
+        </ul>
+
+        <div style="height:14px"></div>
+
+        <h3 style="margin:0;margin-bottom:10px;font-size:16px;color:#0b1220">Город</h3>
+        <select style="width:100%;padding:10px;border-radius:8px;border:1px solid #e0e4ee;background:#fff">
+          <option>Все города</option>
+          <option>Душанбе</option>
+          <option>Худжанд</option>
+          <option>Куляб</option>
+        </select>
+      </aside>
+
+    </div>
+
+    <footer>
+      &copy; 2025 Somon‑Lite — шаблон на чистом HTML/CSS. Замените контент своими данными.
+    </footer>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
