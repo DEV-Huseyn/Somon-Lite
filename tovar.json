@@ -1,0 +1,51 @@
+[
+    {
+        "id": 1,
+        "nameItem": "Смартфон Apple iPhone 12, 64GB",
+        "price": 1200,
+        "city": "Душанбе",
+        "Category": "Электроника",
+        "img": "./card-img/iPhone 12 в фиолетовом свете-1.png"
+    },
+    {
+        "id": 2,
+        "nameItem": "Ноутбук Lenovo, как новый",
+        "price": 1300,
+        "city": "Худжанд",
+        "Category": "Электроника",
+        "img": "img-url"
+    },
+    {
+        "id": 3,
+        "nameItem": "Квартира 2‑комнатная в центре",
+        "price": 450000,
+        "city": "Душанбе",
+        "Category": "Недвижимость",
+        "img": "img-url"
+    },
+    {
+        "id": 4,
+        "nameItem": "Б/у велосипед, отличное состояние",
+        "price": 250,
+        "city": "Куляб",
+        "Category": "Транспорт",
+        "img": "img-url"
+    },
+    
+    {
+        "id": 5,
+        "nameItem": "Мебель: диван раскладной",
+        "price": 900,
+        "city": "Душанбе",
+        "Category": "Дом и сад",
+        "img": "img-url"
+    },
+    {
+        "id": 6,
+        "nameItem": "Камера Canon, объектив в комплекте",
+        "price": 2100,
+        "city": "Худжанд",
+        "Category": "Электроника",
+        "img": "img-url"
+    }
+]
